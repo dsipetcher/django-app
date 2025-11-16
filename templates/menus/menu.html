@@ -1,0 +1,8 @@
+{% if menu_tree %}
+    <ul class="menu menu--{{ menu_name }}">
+        {% include 'menus/menu_nodes.html' with nodes=menu_tree %}
+    </ul>
+{% else %}
+    <p class="menu__empty">Меню «{{ menu_name }}» пока пусто.</p>
+{% endif %}
+

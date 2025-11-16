@@ -1,0 +1,72 @@
+{% load menu_tags %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Древовидное меню{% endblock %}</title>
+    <style>
+        :root {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f6f6f7;
+            color: #111827;
+        }
+        header, footer {
+            background: #111827;
+            color: #f9fafb;
+            padding: 1rem 2rem;
+        }
+        main {
+            padding: 2rem;
+        }
+        .menu {
+            list-style: none;
+            margin: 0;
+            padding-left: 1rem;
+        }
+        .menu--main_menu {
+            display: flex;
+            gap: 1.5rem;
+            padding-left: 0;
+        }
+        .menu__item {
+            position: relative;
+        }
+        .menu__link {
+            text-decoration: none;
+            color: inherit;
+            padding: 0.25rem 0.5rem;
+            display: inline-block;
+            border-radius: 0.35rem;
+        }
+        .menu__item--active > .menu__link {
+            background: #2563eb;
+            color: white;
+        }
+        .menu__item--expanded > .menu__link {
+            font-weight: 600;
+        }
+        .menu__empty {
+            font-style: italic;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Демонстрация древовидного меню</h1>
+    {% draw_menu 'main_menu' %}
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    {% draw_menu 'footer_menu' %}
+    <p>Активное меню определяется автоматически по URL.</p>
+</footer>
+</body>
+</html>
+

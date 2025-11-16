@@ -1,0 +1,11 @@
+{% for node in nodes %}
+    <li class="menu__item{% if node.is_active %} menu__item--active{% elif node.is_expanded %} menu__item--expanded{% endif %}">
+        <a class="menu__link" href="{{ node.url }}">{{ node.item.title }}</a>
+        {% if node.show_children and node.children %}
+            <ul class="menu">
+                {% include 'menus/menu_nodes.html' with nodes=node.children only %}
+            </ul>
+        {% endif %}
+    </li>
+{% endfor %}
+
